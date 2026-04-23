@@ -1,0 +1,100 @@
+--31
+SELECT country
+FROM customers
+UNION
+SELECT country
+FROM suppliers;
+
+SELECT country
+FROM customers
+INTERSECT
+SELECT country
+FROM suppliers;
+
+SELECT country
+FROM customers
+EXCEPT
+SELECT country
+FROM suppliers;
+
+-- 32
+SELECT ship_country
+FROM orders
+WHERE ship_country LIKE 'U%';
+
+SELECT order_id, customer_id, freight, ship_country
+FROM orders
+WHERE ship_country LIKE 'N%'
+ORDER BY freight DESC
+LIMIT 5;
+
+SELECT first_name, last_name, home_phone, region
+FROM employees
+WHERE region IS NULL;
+
+SELECT COUNT(*)
+FROM customers
+WHERE region IS NOT NULL;
+
+--выбираем страны(счетаем количество)
+--из таблицы поставщиков
+--группируем по странам
+--сортируем по количеству и по снесхождению
+SELECT country, COUNT(*)
+FROM suppliers
+GROUP BY country
+ORDER BY COUNT(*) DESC;
+
+SELECT ship_country, SUM(freight) -- Выбираем город и сумму
+FROM orders                       -- из таблицы
+WHERE ship_region IS NOT NULL     -- где регион не null
+GROUP BY ship_country             -- группируем по городу
+HAVING SUM(freight) > 2750        -- выбираем сумму больше 2750
+ORDER BY SUM(freight) DESC;       -- сортируем по сумме снехождения
+
+SELECT country
+FROM customers
+UNION
+SELECT country
+FROM suppliers
+ORDER BY country;
+
+SELECT country
+FROM customers
+INTERSECT
+SELECT country
+FROM suppliers
+INTERSECT
+SELECT country
+FROM employees;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

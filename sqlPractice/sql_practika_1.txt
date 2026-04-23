@@ -1,0 +1,328 @@
+----СОЗДАНИЕ БД
+CREATE DATABASE testdb;
+
+----СОЗДАНИЕ ТАБЛИЦ
+CREATE TABLE publisher
+(
+	publisher_id integer PRIMARY KEY,
+	org_name varchar(128) NOT NULL,
+	address text NOT NULL
+);
+
+CREATE TABLE book
+(
+	book_id integer PRIMARY KEY,
+	title text NOT NULL,
+	isbn varchar(32) NOT NULL
+)
+
+----УДАЛЕНИЕ ТАБЛИЦ
+DROP TABLE publisher;
+DROP TABLE book;
+
+----ГЕНЕРАЦИЯ ЧЕРЕЗ PG-ADMIN
+1.
+CREATE TABLE public.publisher
+(
+    publisher_id integer NOT NULL,
+    org_name character varying(128) NOT NULL,
+    address text NOT NULL,
+    CONSTRAINT pk_publisher_id PRIMARY KEY (publisher_id)
+);
+
+ALTER TABLE IF EXISTS public.publisher
+    OWNER to postgres;
+2.
+CREATE TABLE public.book
+(
+    book_id integer NOT NULL,
+    title text NOT NULL,
+    isbn character varying(32) NOT NULL,
+    CONSTRAINT pk_book_id PRIMARY KEY (book_id)
+);
+
+ALTER TABLE IF EXISTS public.book
+    OWNER to postgres;
+
+----внесение данных в таблицу вар 1.
+INSERT INTO book 
+VALUES 
+	(1,'book 1','0123456789'), 
+	(2,'book 2','0123456789'),
+	(3,'book 3','0123455435');
+
+----запрос на все данные
+SELECT *
+FROM book;
+
+----добавление FOREIGN KEY на существующюю колонку
+ALTER TABLE book
+ADD COLUMN fk_publisher_id int;
+
+ALTER TABLE book
+ADD CONSTRAINT fk_book_publisher
+FOREIGN KEY(fk_publisher_id) REFERENCES publisher(publisher_id);
+
+
+----создание таблицы уже с fk
+CREATE TABLE book
+(
+	book_id integer PRIMARY KEY,
+	title text NOT NULL,
+	isbn varchar(32) NOT NULL,
+	fk_publisher_id integer REFERENCES publisher(publisher_id) NOT NULL
+);
+
+#8 Урок закончил
+
+CREATE TABLE book 
+(
+	book_id int PRIMARY KEY,
+	title text NOT NULL,
+	isbn text NOT NULL
+);
+
+CREATE TABLE author
+(
+	author_id int PRIMARY KEY,
+	full_name text NOT NULL,
+	rating real
+);
+
+CREATE TABLE book_author
+(
+	book_id int REFERENCES book(book_id),
+	author_id int REFERENCES author(author_id),
+
+CONSTRAINT book_author_pkey PRIMARY KEY (book_id, author_id)
+);
+
+INSERT INTO book
+VALUES
+	(1,'Book for Dammies', '123456'),
+	(2, 'Book for Smart Guys', '678901'),
+	(3, 'Book for Happy People', '456789'),
+	(4, 'Book for Unhappy People', '77432');
+
+INSERT INTO author
+VALUES
+
+	(1, 'Bob', 4.5),
+	(2, 'Alice', 4.0),
+	(3, 'John', 4.7);
+
+INSERT INTO book_author
+VALUES 
+
+	(1,1),
+	(2,1),
+	(3,1),
+	(3,2),
+	(4,1),
+	(4,2),
+	(4,3);
+
+#10 урок закончен
+
+#12
+SELECT *
+FROM products;
+
+SELECT product_id, product_name, unit_price
+FROM products;
+
+#13
+SELECT *
+FROM products;
+
+SELECT product_id, product_name, unit_price * units_in_stock
+FROM products;
+
+--#14 distinct
+SELECT *
+FROM employees;
+
+SELECT city
+FROM employees;
+
+SELECT country
+FROM employees;
+
+SELECT DISTINCT city
+FROM employees;
+
+SELECT DISTINCT country
+FROM employees;
+
+SELECT city, country
+FROM employees;
+
+SELECT DISTINCT city, country
+FROM employees;
+
+--15 count
+SELECT *
+FROM orders;
+
+SELECT COUNT (*)
+FROM orders;
+
+SELECT *
+FROM employees;
+
+SELECT COUNT (DISTINCT country)
+FROM employees;
+
+--16 Home work
+
+SELECT * 
+FROM customers;
+
+SELECT contact_name, city
+FROM customers;
+
+SELECT *
+FROM orders;
+
+SELECT ship_country, shipped_date-order_date
+FROM orders;
+
+SELECT order_id, shipped_date - order_date  
+FROM orders;
+
+SELECT *
+FROM orders;
+
+SELECT DISTINCT ship_country
+FROM orders;
+
+SELECT COUNT(DISTINCT ship_country)
+FROM orders;
+
+SELECT DISTINCT city
+FROM customers;
+
+SELECT COUNT(DISTINCT city)
+FROM customers;
+
+SELECT DISTINCT city, country
+FROM customers;
+
+SELECT COUNT(*)
+FROM customers;
+
+SELECT COUNT (DISTINCT country)
+FROM customers;
+
+
+--#18 where
+SELECT *
+FROM customers;
+
+SELECT company_name, contact_name, phone
+FROM customers
+WHERE country = 'USA';
+
+SELECT country, company_name, contact_name, phone
+FROM customers
+WHERE country = 'USA';
+
+SELECT * 
+FROM products;
+
+SELECT *
+FROM products
+WHERE unit_price > 20;
+
+SELECT COUNT(*)
+FROM products
+WHERE unit_price > 20;
+
+SELECT COUNT(*)
+FROM products
+WHERE unit_price < 20;
+
+SELECT *
+FROM products
+WHERE discontinued = 1;
+
+SELECT *
+FROM customers
+WHERE city != 'Berlin';
+
+
+SELECT *
+FROM orders
+WHERE order_date > '1998-03-01';
+
+--#19
+SELECT *
+FROM products;
+
+SELECT *
+FROM products
+WHERE unit_price > 25 AND units_in_stock > 40;
+
+SELECT *
+FROM products
+WHERE unit_price > 25;
+
+SELECT *
+FROM customers
+WHERE city = 'Berlin' OR city = 'London' OR city = 'San Francisco';
+
+SELECT *
+FROM orders;
+
+SELECT *
+FROM orders
+WHERE shipped_date > '1998-04-30' AND (freight < 75 OR freight > 150); 
+
+
+-- #20
+SELECT *
+FROM orders;
+
+
+SELECT COUNT(*)
+FROM orders
+WHERE freight >= 20 AND freight <= 40;
+
+SELECT *
+FROM orders
+WHERE freight >= 20 AND freight <=40;
+
+SELECT *
+FROM orders
+WHERE freight BETWEEN 20 AND 40;
+
+SELECT COUNT(*)
+FROM orders
+WHERE freight BETWEEN 20 AND 40;
+
+SELECT COUNT (*)
+FROM orders
+WHERE freight > 20 AND freight < 40;
+
+SELECT *
+FROM orders
+WHERE order_date BETWEEN '1998-03-30' AND '1998-04-03';
+
+#19 урок закончен.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

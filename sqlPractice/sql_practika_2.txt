@@ -1,0 +1,221 @@
+--#20
+
+SELECT *
+FROM orders
+WHERE freight >= 20 AND freight <= 40;
+
+SELECT COUNT(*) 
+FROM orders
+WHERE freight BETWEEN 20 AND 40;
+
+SELECT *
+FROM orders
+WHERE order_date BETWEEN '1998-03-30' AND '1998-04-03';
+
+--#21
+
+SELECT *
+FROM customers
+WHERE country = 'Mexico' OR country = 'Germany' OR country = 'USA';
+
+SELECT *
+FROM customers
+WHERE country IN ('Mexico', 'Germany', 'USA', 'Canada');
+
+SELECT *
+FROM products
+WHERE category_id IN (1,2,3,4);
+
+SELECT *
+FROM customers
+WHERE country NOT IN ('USA', 'Canada');
+
+-- #22
+
+SELECT DISTINCT country
+FROM customers;
+
+SELECT DISTINCT country
+FROM customers
+ORDER BY country ASC;
+
+SELECT DISTINCT country
+FROM customers
+ORDER BY country DESC;
+
+SELECT DISTINCT country, city
+FROM customers
+ORDER BY country DESC, city DESC;
+
+--#23
+
+SELECT ship_city, order_date
+FROM orders
+WHERE ship_city = 'London'
+ORDER BY order_date;
+
+SELECT MIN(order_date)
+FROM orders
+WHERE ship_city = 'London';
+
+SELECT ship_city, order_date
+FROM orders
+WHERE ship_city = 'London'
+ORDER BY order_date desc;
+
+SELECT MAX(order_date)
+FROM orders
+WHERE ship_city = 'London';
+
+SELECT AVG (unit_price)
+FROM products
+WHERE discontinued <> 1;
+
+SELECT SUM (units_in_stock)
+FROM products
+WHERE discontinued <> 1;
+
+--#25
+SELECT *
+FROM orders
+WHERE ship_country IN ('France', 'Austria', 'Spain')
+ORDER BY ship_country;
+
+SELECT *
+FROM orders
+ORDER BY required_date DESC, shipped_date;
+
+SELECT MIN(unit_price)
+FROM products
+WHERE units_in_stock > 30;
+
+SELECT MAX(units_in_stock)
+FROM products
+WHERE unit_price > 30;
+
+SELECT AVG(shipped_date - order_date)
+FROM orders
+WHERE ship_country = 'USA';
+
+SELECT SUM(unit_price * units_in_stock)
+FROM products
+WHERE discontinued <> 1;
+
+--26
+SELECT last_name, first_name
+FROM employees
+WHERE first_name LIKE '%n';
+
+SELECT last_name, first_name
+FROM employees
+WHERE last_name LIKE 'B%';
+
+SELECT last_name, first_name
+FROM employees
+WHERE last_name LIKE 'Buch%';
+
+SELECT last_name, first_name
+FROM employees
+WHERE last_name LIKE '_uch%';
+
+SELECT last_name, first_name
+FROM employees
+WHERE first_name LIKE '_teve_';
+
+--27
+SELECT product_name, unit_price
+FROM products
+LIMIT 5;
+
+SELECT product_name, unit_price
+FROM products
+WHERE discontinued <> 1
+ORDER BY product_name DESC
+LIMIT 10;
+
+-- 28
+SELECT ship_city, ship_region, ship_country
+FROM orders
+WHERE ship_country = 'USA' and ship_region IS NULL
+Order by ship_city
+Limit 10;
+
+SELECT ship_city, ship_region, ship_country
+FROM orders
+WHERE ship_country <> 'USA' AND ship_region IS NULL
+ORDER BY ship_country, ship_city
+LIMIT 10;
+
+SELECT ship_city, ship_region, ship_country
+FROM orders
+WHERE ship_region IS NOT NULL
+ORDER BY ship_city
+LIMIT 5;
+
+--29
+SELECT ship_country, COUNT(*)
+FROM orders
+WHERE freight > 50
+GROUP BY ship_country
+ORDER BY COUNT(*) DESC;
+
+SELECT *
+FROM products;
+
+SELECT category_id, SUM(units_in_stock)
+FROM products
+GROUP BY category_id
+ORDER BY SUM (units_in_stock) DESC
+LIMIT 5;
+
+--30
+SELECT category_id, SUM(unit_price * units_in_stock)
+FROM products
+WHERE discontinued <> 1
+GROUP BY category_id
+HAVING SUM(unit_price * units_in_stock) > 5000
+ORDER BY SUM(unit_price * units_in_stock) desc
+LIMIT 10;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

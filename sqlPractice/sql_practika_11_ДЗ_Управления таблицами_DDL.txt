@@ -1,0 +1,67 @@
+CREATE TABLE teacher
+(
+	teacher_id serial,
+	first_name varchar,
+	last_name varchar,
+	birthday date,
+	phone varchar,
+	title varchar
+);
+
+SELECT *
+FROM teacher;
+
+ALTER TABLE teacher
+ADD COLUMN middle_name varchar;
+
+SELECT *
+FROM teacher;
+
+ALTER TABLE teacher;
+
+SELECT *
+FROM teacher;
+
+ALTER TABLE teacher
+RENAME birthday TO birth_date;
+
+SELECT *
+FROM teacher;
+
+ALTER TABLE teacher
+ALTER COLUMN phone SET DATA TYPE varchar(30); 
+
+SELECT *
+FROM teacher;
+
+ALTER TABLE teacher
+ALTER COLUMN phone SET DATA TYPE varchar(32); 
+
+CREATE TABLE exam
+(
+	exam_id serial,
+	exam_name varchar,
+	exam_date date
+);
+
+INSERT INTO exam(exam_name, exam_date)
+VALUES
+('EXAM 1', '1998-03-01'),
+('EXAM 2', '1998-04-01');
+
+SELECT *
+FROM exam;
+
+TRUNCATE TABLE exam RESTART IDENTITY;
+
+SELECT *
+FROM exam;
+
+INSERT INTO exam (exam_name, exam_date)
+VALUES
+('EXAM','2026-09-19');
+
+SELECT *
+FROM exam;
+
+
